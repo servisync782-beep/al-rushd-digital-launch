@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Truck, UserCog, Zap, PackageCheck, Wrench, ClipboardList, HardHat, Users, Construction, Layers, Fence, Car, Container, ArrowRight } from "lucide-react";
+import { Truck, UserCog, Zap, PackageCheck, Wrench, ClipboardList, HardHat, Users, Construction, Layers, Fence, Car, Container } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { PageHeader, CTASection } from "@/components/site";
 
@@ -56,12 +56,6 @@ function Services() {
               {t("common.available")}
             </span>
             <p className="mt-3 leading-relaxed text-muted-foreground">{t(`service.${n}.body`)}</p>
-            {slug && (
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-                    {t("common.learnMore")}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
-                  </span>
-                )}
               </>
             );
             const cls =

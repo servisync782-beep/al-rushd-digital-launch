@@ -135,7 +135,7 @@ export function HeroCarousel() {
                   <span className="eyebrow translate-y-3 opacity-0 transition-all duration-700 group-data-[active=true]:translate-y-0 group-data-[active=true]:opacity-100">
                     {pick(slide.eyebrow)}
                   </span>
-                  <h1 className="mt-5 translate-y-4 text-4xl font-bold leading-[1.05] text-on-dark opacity-0 transition-all delay-100 duration-700 group-data-[active=true]:translate-y-0 group-data-[active=true]:opacity-100 sm:text-5xl md:text-6xl">
+                  <h1 className="mt-5 translate-y-4 font-brand text-4xl font-normal leading-[1.08] tracking-[0.04em] text-on-dark opacity-0 transition-all delay-100 duration-700 group-data-[active=true]:translate-y-0 group-data-[active=true]:opacity-100 sm:text-5xl md:text-6xl lg:text-7xl">
                     {pick(slide.title)}
                   </h1>
                   <p className="mt-6 max-w-xl translate-y-4 text-lg leading-relaxed text-on-dark-muted opacity-0 transition-all delay-200 duration-700 group-data-[active=true]:translate-y-0 group-data-[active=true]:opacity-100">
