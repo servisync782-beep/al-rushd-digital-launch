@@ -19,7 +19,7 @@ import { useI18n } from "@/lib/i18n";
 import { CATEGORIES, EQUIPMENT } from "@/data/equipment";
 import { FAQ } from "@/data/faq";
 import { EquipmentCard, SectionHeading, CTASection, FaqAccordion, Reveal } from "@/components/site";
-import { Hero } from "@/components/Hero";
+import { HeroCarousel } from "@/components/HeroCarousel";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -64,7 +64,7 @@ function Home() {
   return (
     <>
       {/* Hero */}
-      <Hero />
+      <HeroCarousel />
 
       {/* About teaser */}
       <section className="container-x grid items-center gap-12 py-20 lg:grid-cols-2 lg:py-28">
