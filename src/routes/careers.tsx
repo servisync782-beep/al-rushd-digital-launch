@@ -18,10 +18,7 @@ export const Route = createFileRoute("/careers")({
 });
 
 const ROLES = [
-  { en: { title: "Heavy Equipment Operator", loc: "Jubail" }, ar: { title: "مشغل معدات ثقيلة", loc: "الجبيل" } },
-  { en: { title: "Mobile Crane Operator", loc: "Jubail" }, ar: { title: "مشغل رافعة متنقلة", loc: "الجبيل" } },
-  { en: { title: "Diesel Mechanic / Technician", loc: "Jubail" }, ar: { title: "ميكانيكي ديزل / فني", loc: "الجبيل" } },
-  { en: { title: "Fleet Coordinator", loc: "Jubail" }, ar: { title: "منسق أسطول", loc: "الجبيل" } },
+  { en: { title: "Forklift Operator", loc: "Jubail" }, ar: { title: "مشغل رافعة شوكية", loc: "الجبيل" } },
 ];
 
 function Careers() {
