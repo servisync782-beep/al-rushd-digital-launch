@@ -2,8 +2,6 @@ import { createFileRoute, Link, useRouter, notFound } from "@tanstack/react-rout
 import {
   ArrowLeft,
   CheckCircle2,
-  Phone,
-  MessageCircle,
   ArrowRight,
   HardHat,
   Users,
@@ -181,22 +179,6 @@ function ServiceDetail() {
                 <CheckCircle2 className="h-4 w-4" />
                 {t("nav.getQuote")}
               </Link>
-              <a
-                href={`https://wa.me/${COMPANY.whatsapp}?text=${waText}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-6 py-3 text-sm font-bold transition-colors hover:bg-secondary"
-              >
-                <MessageCircle className="h-4 w-4" />
-                {t("common.whatsapp")}
-              </a>
-              <a
-                href={`tel:${COMPANY.phone}`}
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-6 py-3 text-sm font-bold transition-colors hover:bg-secondary"
-              >
-                <Phone className="h-4 w-4" />
-                {t("common.callNow")}
-              </a>
             </div>
           </div>
         </aside>

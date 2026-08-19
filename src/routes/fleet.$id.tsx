@@ -1,7 +1,5 @@
 import { createFileRoute, Link, useRouter, notFound } from "@tanstack/react-router";
 import {
-  Phone,
-  MessageCircle,
   Download,
   Circle,
   ChevronRight,
@@ -204,22 +202,6 @@ function Detail() {
             >
               <Send className="h-4 w-4" />
               {t("common.rentalEnquiry")}
-            </a>
-            <a
-              href={`https://wa.me/${COMPANY.whatsapp}?text=${waText}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-6 py-3 text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
-            >
-              <MessageCircle className="h-4 w-4" />
-              {t("common.whatsapp")}
-            </a>
-            <a
-              href={`tel:${COMPANY.phone}`}
-              className="inline-flex items-center gap-2 rounded-md border border-border px-6 py-3 text-sm font-bold transition-colors hover:bg-secondary"
-            >
-              <Phone className="h-4 w-4" />
-              {t("common.callNow")}
             </a>
             <a
               href={COMPANY.brochure}

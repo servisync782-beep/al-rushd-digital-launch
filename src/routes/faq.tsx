@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MessageCircle, Phone } from "lucide-react";
-import { useI18n, COMPANY } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
 import { PageHeader, FaqAccordion } from "@/components/site";
 import { FAQ } from "@/data/faq";
 
@@ -53,20 +52,6 @@ function Faq() {
             >
               {t("nav.getQuote")}
             </Link>
-            <a
-              href={`https://wa.me/${COMPANY.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-6 py-3 text-sm font-bold transition-colors hover:bg-background"
-            >
-              <MessageCircle className="h-4 w-4" /> {t("common.whatsapp")}
-            </a>
-            <a
-              href={`tel:${COMPANY.phone}`}
-              className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-6 py-3 text-sm font-bold transition-colors hover:bg-background"
-            >
-              <Phone className="h-4 w-4" /> {t("common.callNow")}
-            </a>
           </div>
         </div>
       </section>
