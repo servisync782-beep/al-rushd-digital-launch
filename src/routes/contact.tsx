@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
+import { MapPin, Mail, Clock } from "lucide-react";
 import { toast } from "sonner";
 import { useI18n, COMPANY } from "@/lib/i18n";
 import { PageHeader } from "@/components/site";
 import { EQUIPMENT } from "@/data/equipment";
+
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -74,13 +75,9 @@ function Contact() {
               <label className="mb-1.5 block text-sm font-medium">{t("contact.form.company")}</label>
               <input className={field} value={form.company} onChange={set("company")} />
             </div>
-            <div>
+            <div className="sm:col-span-2">
               <label className="mb-1.5 block text-sm font-medium">{t("contact.form.email")} *</label>
               <input type="email" className={field} value={form.email} onChange={set("email")} required />
-            </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-medium">{t("contact.form.phone")} *</label>
-              <input type="tel" dir="ltr" className={field} value={form.phone} onChange={set("phone")} required />
             </div>
             <div className="sm:col-span-2">
               <label className="mb-1.5 block text-sm font-medium">{t("contact.form.equipment")}</label>
@@ -116,10 +113,6 @@ function Contact() {
                 <span>{t("contact.info.address")}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="h-5 w-5 shrink-0 text-accent" />
-                <a href={`tel:${COMPANY.phone}`} dir="ltr" className="hover:text-accent">{COMPANY.phoneDisplay}</a>
-              </li>
-              <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 shrink-0 text-accent" />
                 <a href={`mailto:${COMPANY.email}`} className="hover:text-accent">{COMPANY.email}</a>
               </li>
@@ -128,14 +121,6 @@ function Contact() {
                 <span>{t("contact.info.hours")}</span>
               </li>
             </ul>
-            <a
-              href={`https://wa.me/${COMPANY.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#25D366] px-4 py-3 text-sm font-bold text-white"
-            >
-              <MessageCircle className="h-4 w-4" /> {t("common.whatsapp")}
-            </a>
           </div>
 
           <div className="overflow-hidden rounded-2xl border border-border shadow-[var(--shadow-card)]">
