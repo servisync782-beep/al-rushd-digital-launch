@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin, Phone, Mail, Clock, Linkedin, Instagram, Facebook } from "lucide-react";
+import { MapPin, Mail, Clock, Linkedin, Instagram, Facebook } from "lucide-react";
 import { useI18n, COMPANY } from "@/lib/i18n";
 
 
@@ -83,12 +83,6 @@ export function Footer() {
             <li className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <span>{t("contact.info.address")}</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <Phone className="h-4 w-4 shrink-0 text-accent" />
-              <a href={`tel:${COMPANY.phone}`} className="hover:text-accent" dir="ltr">
-                {COMPANY.phoneDisplay}
-              </a>
             </li>
             <li className="flex items-center gap-3">
               <Mail className="h-4 w-4 shrink-0 text-accent" />

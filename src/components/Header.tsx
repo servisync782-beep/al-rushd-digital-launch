@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, Phone, Globe } from "lucide-react";
-import { useI18n, COMPANY } from "@/lib/i18n";
+import { Menu, X, Globe } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import logoImg from "@/assets/al-rushd-logo-main.png";
 
@@ -106,12 +106,6 @@ export function Header() {
             </Link>
           ))}
           <div className="mt-2 flex flex-col gap-2 px-1 pb-2">
-            <a
-              href={`tel:${COMPANY.phone}`}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-border px-4 py-3 text-sm font-semibold"
-            >
-              <Phone className="h-4 w-4" /> {COMPANY.phoneDisplay}
-            </a>
             <Link
               to="/contact"
               onClick={() => setOpen(false)}

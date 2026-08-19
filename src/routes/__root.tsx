@@ -22,7 +22,7 @@ import { ANALYTICS } from "../lib/analytics";
 import { LanguageProvider } from "../lib/i18n";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
-import { FloatingActions } from "../components/FloatingActions";
+
 import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
@@ -152,11 +152,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           description:
             "Heavy industrial equipment rental for construction, oil & gas and infrastructure projects across Saudi Arabia.",
           areaServed: "SA",
-          email: "info@alrushd-intl.com",
-          telephone: "+966500000000",
+          email: "info@alrushdksa.com",
           address: {
             "@type": "PostalAddress",
-            addressRegion: "Riyadh",
+            addressRegion: "Jubail",
             addressCountry: "SA",
           },
         }),
@@ -196,7 +195,6 @@ function RootComponent() {
             <Outlet />
           </main>
           <Footer />
-          <FloatingActions />
         </div>
         <Toaster position="top-center" richColors />
       </LanguageProvider>

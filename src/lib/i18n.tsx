@@ -34,8 +34,6 @@ const DICT: Dict = {
   "nav.getQuote": { en: "Request a Quote", ar: "اطلب عرض سعر" },
 
   // Common
-  "common.callNow": { en: "Call Now", ar: "اتصل الآن" },
-  "common.whatsapp": { en: "WhatsApp", ar: "واتساب" },
   "common.viewDetails": { en: "View Details", ar: "عرض التفاصيل" },
   "common.requestQuote": { en: "Request Quote", ar: "اطلب عرض سعر" },
   "common.allCategories": { en: "All Equipment", ar: "كل المعدات" },
@@ -212,7 +210,6 @@ const DICT: Dict = {
   "contact.form.name": { en: "Full Name", ar: "الاسم الكامل" },
   "contact.form.company": { en: "Company", ar: "الشركة" },
   "contact.form.email": { en: "Email", ar: "البريد الإلكتروني" },
-  "contact.form.phone": { en: "Phone", ar: "رقم الهاتف" },
   "contact.form.equipment": { en: "Equipment Needed", ar: "المعدات المطلوبة" },
   "contact.form.message": { en: "Project Details", ar: "تفاصيل المشروع" },
   "contact.form.submit": { en: "Submit Request", ar: "إرسال الطلب" },
@@ -394,12 +391,8 @@ export function useI18n() {
 
 // Company contact constants used across the site.
 export const COMPANY = {
-  phone: "+966 53 823 1025",
-  phoneDisplay: "+966 53 823 1025",
-  // Digits only, international format — required by wa.me links (no "+" or spaces).
-  whatsapp: "966538231025",
   email: "info@alrushdksa.com",
-  mapsQuery: "Riyadh+Industrial+Area+Saudi+Arabia",
+  mapsQuery: "Jubail+Saudi+Arabia",
   // Microsoft 365 / Outlook on the web staff webmail login.
   webmail: "https://outlook.office.com/mail/",
   // Downloadable company profile brochure (PDF in /public/brochures).
