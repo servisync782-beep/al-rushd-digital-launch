@@ -27,14 +27,14 @@ export const Route = createFileRoute("/contact")({
 
 function Contact() {
   const { t, pick } = useI18n();
-  const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", equipment: "", message: "" });
+  const [form, setForm] = useState({ name: "", company: "", email: "", equipment: "", message: "" });
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.phone.trim()) {
+    if (!form.name.trim() || !form.email.trim()) {
       toast.error(t("contact.form.error"));
       return;
     }
@@ -43,7 +43,6 @@ function Contact() {
       `${t("contact.form.name")}: ${form.name}`,
       `${t("contact.form.company")}: ${form.company || "—"}`,
       `${t("contact.form.email")}: ${form.email}`,
-      `${t("contact.form.phone")}: ${form.phone}`,
       `${t("contact.form.equipment")}: ${form.equipment || "—"}`,
       "",
       `${t("contact.form.message")}:`,
@@ -53,7 +52,7 @@ function Contact() {
       subject,
     )}&body=${encodeURIComponent(body)}`;
     toast.success(t("contact.form.success"));
-    setForm({ name: "", company: "", email: "", phone: "", equipment: "", message: "" });
+    setForm({ name: "", company: "", email: "", equipment: "", message: "" });
   };
 
   const field = "w-full rounded-md border border-border bg-card px-3.5 py-2.5 text-sm outline-none ring-accent/40 transition focus:ring-2";
