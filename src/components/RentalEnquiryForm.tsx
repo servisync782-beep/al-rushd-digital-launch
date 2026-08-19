@@ -5,7 +5,7 @@ import { useI18n, COMPANY } from "@/lib/i18n";
 
 export function RentalEnquiryForm({ equipmentName }: { equipmentName?: string }) {
   const { t } = useI18n();
-  const [form, setForm] = useState({ name: "", company: "", email: "", phone: "", message: "" });
+  const [form, setForm] = useState({ name: "", company: "", email: "", message: "" });
 
   const set =
     (k: keyof typeof form) =>
@@ -14,7 +14,7 @@ export function RentalEnquiryForm({ equipmentName }: { equipmentName?: string })
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.phone.trim()) {
+    if (!form.name.trim() || !form.email.trim()) {
       toast.error(t("contact.form.error"));
       return;
     }
@@ -24,7 +24,6 @@ export function RentalEnquiryForm({ equipmentName }: { equipmentName?: string })
       `${t("contact.form.name")}: ${form.name}`,
       `${t("contact.form.company")}: ${form.company || "—"}`,
       `${t("contact.form.email")}: ${form.email}`,
-      `${t("contact.form.phone")}: ${form.phone}`,
       "",
       `${t("contact.form.message")}:`,
       form.message || "—",
@@ -33,7 +32,7 @@ export function RentalEnquiryForm({ equipmentName }: { equipmentName?: string })
       subject,
     )}&body=${encodeURIComponent(body)}`;
     toast.success(t("contact.form.success"));
-    setForm({ name: "", company: "", email: "", phone: "", message: "" });
+    setForm({ name: "", company: "", email: "", message: "" });
   };
 
   const field =
