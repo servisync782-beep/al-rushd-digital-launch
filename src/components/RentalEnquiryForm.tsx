@@ -52,13 +52,9 @@ export function RentalEnquiryForm({ equipmentName }: { equipmentName?: string })
           <label className="mb-1.5 block text-sm font-medium">{t("contact.form.company")}</label>
           <input className={field} value={form.company} onChange={set("company")} />
         </div>
-        <div>
+        <div className="sm:col-span-2">
           <label className="mb-1.5 block text-sm font-medium">{t("contact.form.email")} *</label>
           <input type="email" className={field} value={form.email} onChange={set("email")} required />
-        </div>
-        <div>
-          <label className="mb-1.5 block text-sm font-medium">{t("contact.form.phone")} *</label>
-          <input type="tel" dir="ltr" className={field} value={form.phone} onChange={set("phone")} required />
         </div>
         <div className="sm:col-span-2">
           <label className="mb-1.5 block text-sm font-medium">{t("contact.form.message")}</label>
