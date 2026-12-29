@@ -10,11 +10,13 @@ import { EQUIPMENT } from "@/data/equipment";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Contact & Request a Quote — Al Rushd International Company" },
       {
         name: "description",
         content:
-          "Contact Al Rushd International Company for heavy equipment rental quotes. Call, WhatsApp or submit an RFQ — we respond within one business day.",
+          "Contact Al Rushd International Company for heavy equipment rental quotes. Prepare an enquiry by email for equipment and industrial services in Jubail and across Saudi Arabia.",
       },
       { property: "og:title", content: "Contact Us — Al Rushd International Company" },
       { property: "og:description", content: "Request a heavy equipment rental quote across Saudi Arabia." },
@@ -52,10 +54,10 @@ function Contact() {
       subject,
     )}&body=${encodeURIComponent(body)}`;
     toast.success(t("contact.form.success"));
-    setForm({ name: "", company: "", email: "", equipment: "", message: "" });
+
   };
 
-  const field = "w-full rounded-md border border-border bg-card px-3.5 py-2.5 text-sm outline-none ring-accent/40 transition focus:ring-2";
+  const field = "w-full rounded-md border border-border bg-card px-3.5 py-2.5 text-sm outline-hidden ring-accent/40 transition focus:ring-2";
 
   return (
     <>
@@ -65,22 +67,23 @@ function Contact() {
         {/* RFQ form */}
         <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)] md:p-8">
           <h2 className="font-display text-2xl font-bold">{t("contact.rfq")}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t("contact.form.emailNote")}</p>
           <form onSubmit={onSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-sm font-medium">{t("contact.form.name")} *</label>
-              <input className={field} value={form.name} onChange={set("name")} required />
+              <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium">{t("contact.form.name")} *</label>
+              <input id="contact-name" className={field} value={form.name} onChange={set("name")} required />
             </div>
             <div>
-              <label className="mb-1.5 block text-sm font-medium">{t("contact.form.company")}</label>
-              <input className={field} value={form.company} onChange={set("company")} />
+              <label htmlFor="contact-company" className="mb-1.5 block text-sm font-medium">{t("contact.form.company")}</label>
+              <input id="contact-company" className={field} value={form.company} onChange={set("company")} />
             </div>
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-sm font-medium">{t("contact.form.email")} *</label>
-              <input type="email" className={field} value={form.email} onChange={set("email")} required />
+              <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium">{t("contact.form.email")} *</label>
+              <input id="contact-email" type="email" className={field} value={form.email} onChange={set("email")} required />
             </div>
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-sm font-medium">{t("contact.form.equipment")}</label>
-              <select className={field} value={form.equipment} onChange={set("equipment")}>
+              <label htmlFor="contact-equipment" className="mb-1.5 block text-sm font-medium">{t("contact.form.equipment")}</label>
+              <select id="contact-equipment" className={field} value={form.equipment} onChange={set("equipment")}>
                 <option value="">—</option>
                 {EQUIPMENT.map((e) => (
                   <option key={e.id} value={e.name.en}>
@@ -90,8 +93,8 @@ function Contact() {
               </select>
             </div>
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-sm font-medium">{t("contact.form.message")}</label>
-              <textarea rows={4} className={field} value={form.message} onChange={set("message")} />
+              <label htmlFor="contact-message" className="mb-1.5 block text-sm font-medium">{t("contact.form.message")}</label>
+              <textarea id="contact-message" rows={4} className={field} value={form.message} onChange={set("message")} />
             </div>
             <button
               type="submit"

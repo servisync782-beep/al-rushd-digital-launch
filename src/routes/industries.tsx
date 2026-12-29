@@ -6,6 +6,8 @@ import { PageHeader, CTASection } from "@/components/site";
 export const Route = createFileRoute("/industries")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Industries We Serve — Al Rushd International Company" },
       {
         name: "description",
@@ -35,7 +37,7 @@ function Industries() {
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-navy text-on-dark">
                 <Icon className="h-6 w-6" />
               </span>
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-display text-lg font-bold">{t(`industry.${i + 1}.title`)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(`industry.${i + 1}.body`)}</p>
               </div>

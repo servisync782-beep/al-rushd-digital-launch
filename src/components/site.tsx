@@ -22,6 +22,10 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(true);
+      return;
+    }
     if (typeof IntersectionObserver === "undefined") {
       setShown(true);
       return;
@@ -74,7 +78,7 @@ export function PageHeader({
       />
       <div className="container-x relative py-20 md:py-28">
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-        <h1 className="mt-4 max-w-3xl text-4xl font-bold text-on-dark md:text-5xl">{title}</h1>
+        <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight text-on-dark md:text-5xl">{title}</h1>
         {subtitle && (
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-on-dark-muted">{subtitle}</p>
         )}
@@ -97,7 +101,7 @@ export function SectionHeading({
   return (
     <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      <h2 className="mt-3 text-3xl font-bold md:text-4xl">{title}</h2>
+      <h2 className="mt-3 text-3xl font-bold leading-tight md:text-4xl">{title}</h2>
       {children && <p className="mt-4 text-base leading-relaxed text-muted-foreground">{children}</p>}
     </div>
   );
@@ -165,7 +169,7 @@ export function CTASection() {
             </Link>
             <Link
               to="/fleet"
-              className="rounded-md border border-white/25 px-6 py-3 text-sm font-bold text-on-dark transition-colors hover:bg-white/10"
+              className="rounded-md border border-on-dark/25 px-6 py-3 text-sm font-bold text-on-dark transition-colors hover:bg-on-dark/10"
             >
               {t("common.exploreFleet")}
             </Link>

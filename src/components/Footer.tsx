@@ -27,7 +27,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="grid h-9 w-9 place-items-center rounded-md border border-white/15 text-on-dark-muted transition-colors hover:border-accent hover:text-accent"
+                className="grid h-9 w-9 place-items-center rounded-md border border-on-dark/15 text-on-dark-muted transition-colors hover:border-accent hover:text-accent"
               >
                 <Icon className="h-4 w-4" />
               </a>
@@ -86,7 +86,7 @@ export function Footer() {
             </li>
             <li className="flex items-center gap-3">
               <Mail className="h-4 w-4 shrink-0 text-accent" />
-              <a href={`mailto:${COMPANY.email}`} className="hover:text-accent">
+              <a href={`mailto:${COMPANY.email}`} className="break-all transition-colors hover:text-accent">
                 {COMPANY.email}
               </a>
             </li>
@@ -98,7 +98,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      <div className="border-t border-on-dark/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-on-dark-muted sm:flex-row">
           <span>
             © {year} {t("brand.name")}. {t("footer.rights")}

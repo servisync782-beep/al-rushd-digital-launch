@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/fleet/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Equipment Fleet & Catalogue — Al Rushd International Company" },
       {
         name: "description",
@@ -58,6 +60,7 @@ function Fleet() {
               <button
                 key={f.id}
                 onClick={() => setCat(f.id)}
+                aria-pressed={cat === f.id}
                 className={cn(
                   "rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
                   cat === f.id
@@ -74,6 +77,7 @@ function Fleet() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              aria-label={t("common.search")}
               placeholder={t("common.search")}
               className="w-full rounded-md border border-border bg-card py-2.5 text-sm outline-none ring-accent/40 transition focus:ring-2 ps-9 pe-3"
             />

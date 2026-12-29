@@ -6,8 +6,10 @@ import { PageHeader } from "@/components/site";
 export const Route = createFileRoute("/careers")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Careers — Al Rushd International Company" },
-      { name: "description", content: "Join Al Rushd International Company. We hire skilled equipment operators, technicians and professionals across Saudi Arabia." },
+      { name: "description", content: "Join Al Rushd International Company. Explore our Forklift Operator opportunity in Jubail, Saudi Arabia." },
       { property: "og:title", content: "Careers — Al Rushd International Company" },
       { property: "og:description", content: "Join a team that keeps the Kingdom building." },
       { property: "og:url", content: "/careers" },
@@ -33,7 +35,7 @@ function Careers() {
           {ROLES.map((r, i) => {
             const role = pick(r);
             return (
-              <div key={i} className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
+              <div key={i} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
                 <div className="flex min-w-0 items-center gap-4">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent">
                     <Briefcase className="h-5 w-5" />

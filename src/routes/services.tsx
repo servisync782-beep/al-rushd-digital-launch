@@ -6,6 +6,8 @@ import { PageHeader, CTASection } from "@/components/site";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Our Services — Al Rushd International Company" },
       {
         name: "description",
@@ -48,11 +50,11 @@ function Services() {
             const slug = "slug" in rest ? rest.slug : undefined;
             const inner = (
               <>
-                <span className="grid h-14 w-14 place-items-center rounded-xl bg-accent/15 text-accent transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
+                <span className="grid h-14 w-14 place-items-center rounded-xl shrink-0 bg-accent/15 text-accent transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
                   <Icon className="h-7 w-7" />
                 </span>
             <h3 className="mt-6 font-display text-xl font-bold">{t(`service.${n}.title`)}</h3>
-            <span className="mt-2 inline-flex items-center rounded-md bg-accent px-2.5 py-1 text-xs font-bold text-accent-foreground shadow">
+            <span className="mt-2 inline-flex self-start items-center rounded-md bg-accent px-2.5 py-1 text-xs font-bold text-accent-foreground shadow">
               {t("common.available")}
             </span>
             <p className="mt-3 leading-relaxed text-muted-foreground">{t(`service.${n}.body`)}</p>

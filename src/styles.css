@@ -78,6 +78,9 @@
   --on-dark: #f8fafc;
   --on-dark-muted: #a7b6c7;
 
+  --hero-overlay: linear-gradient(90deg, color-mix(in oklab, var(--navy) 92%, transparent) 10%, color-mix(in oklab, var(--navy) 68%, transparent) 55%, color-mix(in oklab, var(--navy) 24%, transparent) 100%);
+  --hero-overlay-rtl: linear-gradient(270deg, color-mix(in oklab, var(--navy) 92%, transparent) 10%, color-mix(in oklab, var(--navy) 68%, transparent) 55%, color-mix(in oklab, var(--navy) 24%, transparent) 100%);
+
   --gradient-hero: linear-gradient(120deg, #0f1b2d 0%, #15263d 55%, #1e3a5f 100%);
   --gradient-accent: linear-gradient(100deg, #f5a623 0%, #f7b733 100%);
   --shadow-card: 0 16px 40px -24px color-mix(in oklab, #0f1b2d 55%, transparent);
@@ -164,4 +167,22 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+@layer base {
+  h1, h2 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+  [dir="rtl"] .font-brand { font-family: var(--font-display); letter-spacing: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

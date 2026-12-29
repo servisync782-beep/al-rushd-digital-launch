@@ -19,7 +19,7 @@ function Logo() {
   const { t } = useI18n();
 
   return (
-    <Link to="/" className="flex shrink-0 items-center gap-3" aria-label={t("brand.name")}>
+    <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label={t("brand.name")}>
       <img
         src={logoImg}
         alt={`${t("brand.name")} logo`}
@@ -29,7 +29,7 @@ function Logo() {
         loading="eager"
         decoding="sync"
       />
-      <span className="hidden font-display text-base font-bold leading-tight tracking-tight text-foreground sm:inline-block md:text-lg">
+      <span className="max-w-[10rem] font-display text-sm sm:max-w-[16rem] sm:text-base font-bold leading-tight tracking-tight text-foreground inline-block md:text-lg">
         {t("brand.name")}
       </span>
     </Link>
@@ -43,7 +43,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="container-x flex h-20 items-center justify-between gap-4">
+      <div className="container-x flex h-20 items-center justify-between gap-2 sm:gap-4">
         <Logo />
 
         <nav className="hidden items-center gap-1 xl:flex">
@@ -63,7 +63,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <button
             onClick={toggle}
-            className="flex items-center gap-1.5 rounded-md border border-border px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+            className="flex items-center gap-1.5 rounded-md border border-border px-2 sm:px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
             aria-label="Toggle language"
           >
             <Globe className="h-4 w-4" />
@@ -79,6 +79,8 @@ export function Header() {
             onClick={() => setOpen((o) => !o)}
             className="grid h-10 w-10 place-items-center rounded-md border border-border xl:hidden"
             aria-label="Menu"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -86,6 +88,9 @@ export function Header() {
       </div>
 
       <div
+        id="mobile-navigation"
+        inert={!open}
+        aria-hidden={!open}
         className={cn(
           "overflow-hidden border-t border-border bg-background xl:hidden",
           open ? "max-h-[36rem]" : "max-h-0",

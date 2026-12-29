@@ -24,6 +24,8 @@ import { HeroCarousel } from "@/components/HeroCarousel";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Al Rushd International Company — Heavy Equipment Rental in Saudi Arabia" },
       {
         name: "description",
@@ -121,7 +123,7 @@ function Home() {
                   <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <h3 className="font-display text-xl font-bold text-on-dark">{t(c.key)}</h3>
-                    <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-accent opacity-0 transition-opacity group-hover:opacity-100">
+                    <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-accent opacity-100 transition-colors group-hover:text-on-dark">
                       {t("common.exploreFleet")} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                     </span>
                   </div>
@@ -189,7 +191,7 @@ function Home() {
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-navy text-on-dark transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
                   <Icon className="h-6 w-6" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-display text-lg font-bold">{t(`industry.${i + 1}.title`)}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {t(`industry.${i + 1}.body`)}
@@ -220,7 +222,7 @@ function Home() {
               <Reveal
                 key={key}
                 delay={i * 90}
-                className="rounded-2xl border border-white/10 bg-navy-light/40 p-5 transition-transform duration-300 hover:-translate-y-1"
+                className="rounded-2xl border border-on-dark/10 bg-navy-light/40 p-5 transition-transform duration-300 hover:-translate-y-1"
               >
                 <span className="grid h-11 w-11 place-items-center rounded-lg bg-accent/15 text-accent">
                   <Icon className="h-5 w-5" />

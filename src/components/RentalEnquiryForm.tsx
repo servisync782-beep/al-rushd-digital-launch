@@ -32,32 +32,33 @@ export function RentalEnquiryForm({ equipmentName }: { equipmentName?: string })
       subject,
     )}&body=${encodeURIComponent(body)}`;
     toast.success(t("contact.form.success"));
-    setForm({ name: "", company: "", email: "", message: "" });
+
   };
 
   const field =
-    "w-full rounded-md border border-border bg-card px-3.5 py-2.5 text-sm outline-none ring-accent/40 transition focus:ring-2";
+    "w-full rounded-md border border-border bg-card px-3.5 py-2.5 text-sm outline-hidden ring-accent/40 transition focus:ring-2";
 
   return (
     <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)] md:p-8">
       <h2 className="font-display text-2xl font-bold">{t("common.rentalEnquiry")}</h2>
       <p className="mt-2 text-sm text-muted-foreground">{t("common.rentalEnquirySub")}</p>
-      <form onSubmit={onSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t("contact.form.emailNote")}</p>
+          <form onSubmit={onSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-sm font-medium">{t("contact.form.name")} *</label>
-          <input className={field} value={form.name} onChange={set("name")} required />
+          <label htmlFor="rental-name" className="mb-1.5 block text-sm font-medium">{t("contact.form.name")} *</label>
+          <input id="rental-name" className={field} value={form.name} onChange={set("name")} required />
         </div>
         <div>
-          <label className="mb-1.5 block text-sm font-medium">{t("contact.form.company")}</label>
-          <input className={field} value={form.company} onChange={set("company")} />
+          <label htmlFor="rental-company" className="mb-1.5 block text-sm font-medium">{t("contact.form.company")}</label>
+          <input id="rental-company" className={field} value={form.company} onChange={set("company")} />
         </div>
         <div className="sm:col-span-2">
-          <label className="mb-1.5 block text-sm font-medium">{t("contact.form.email")} *</label>
-          <input type="email" className={field} value={form.email} onChange={set("email")} required />
+          <label htmlFor="rental-email" className="mb-1.5 block text-sm font-medium">{t("contact.form.email")} *</label>
+          <input id="rental-email" type="email" className={field} value={form.email} onChange={set("email")} required />
         </div>
         <div className="sm:col-span-2">
-          <label className="mb-1.5 block text-sm font-medium">{t("contact.form.message")}</label>
-          <textarea rows={4} className={field} value={form.message} onChange={set("message")} />
+          <label htmlFor="rental-message" className="mb-1.5 block text-sm font-medium">{t("contact.form.message")}</label>
+          <textarea id="rental-message" rows={4} className={field} value={form.message} onChange={set("message")} />
         </div>
         <button
           type="submit"

@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useRouter, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import {
   Download,
   Circle,
@@ -104,7 +104,7 @@ function NotFound() {
   );
 }
 
-function ErrorView({ reset }: { error: Error; reset: () => void }) {
+function ErrorView({ reset }: ErrorComponentProps) {
   const router = useRouter();
   return (
     <div className="container-x py-32 text-center">

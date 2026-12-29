@@ -7,6 +7,8 @@ import { PageHeader, SectionHeading, CTASection } from "@/components/site";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "About Us — Al Rushd International Company" },
       {
         name: "description",
@@ -15,7 +17,6 @@ export const Route = createFileRoute("/about")({
       },
       { property: "og:title", content: "About Al Rushd International Company" },
       { property: "og:description", content: "A trusted partner in heavy industrial equipment rental." },
-      { property: "og:image", content: yardImg },
       { property: "og:url", content: "/about" },
     ],
     links: [{ rel: "canonical", href: "/about" }],

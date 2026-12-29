@@ -196,8 +196,8 @@ const DICT: Dict = {
   "careers.openroles": { en: "Open Roles", ar: "الوظائف الشاغرة" },
   "careers.apply": { en: "Apply Now", ar: "قدّم الآن" },
   "careers.none": {
-    en: "No open positions right now — send your CV and we'll keep it on file.",
-    ar: "لا توجد وظائف شاغرة حالياً — أرسل سيرتك الذاتية وسنحتفظ بها.",
+    en: "Explore the opportunity below and apply through our application form.",
+    ar: "اطّلع على الفرصة أدناه وقدّم طلبك عبر نموذج التوظيف.",
   },
 
   // Contact / RFQ
@@ -213,7 +213,8 @@ const DICT: Dict = {
   "contact.form.equipment": { en: "Equipment Needed", ar: "المعدات المطلوبة" },
   "contact.form.message": { en: "Project Details", ar: "تفاصيل المشروع" },
   "contact.form.submit": { en: "Submit Request", ar: "إرسال الطلب" },
-  "contact.form.success": { en: "Thank you! We'll be in touch within one business day.", ar: "شكراً لك! سنتواصل معك خلال يوم عمل واحد." },
+  "contact.form.success": { en: "Your email draft is ready. Please send it in your email app to complete your request.", ar: "مسودة بريدك جاهزة. يرجى إرسالها من تطبيق البريد لإكمال طلبك." },
+  "contact.form.emailNote": { en: "This form opens a draft in your email app. Review and send it to info@alrushdksa.com; your details stay here until you leave the page.", ar: "يفتح هذا النموذج مسودة في تطبيق بريدك. راجعها وأرسلها إلى info@alrushdksa.com؛ تبقى بياناتك هنا حتى تغادر الصفحة." },
   "contact.form.error": { en: "Please complete the required fields.", ar: "يرجى إكمال الحقول المطلوبة." },
   "contact.info.title": { en: "Get in Touch", ar: "تواصل معنا" },
   "contact.info.address": { en: "Jubail, Saudi Arabia", ar: "الجبيل، المملكة العربية السعودية" },
